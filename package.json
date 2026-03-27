@@ -1,0 +1,23 @@
+{
+  "name": "deep-research",
+  "version": "0.1.0",
+  "description": "AI Deep Research Agent — 基于主题自动拆解搜索维度，多源并行搜索，生成结构化研究报告",
+  "type": "module",
+  "bin": {
+    "deep-research": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "bun build src/cli.ts --outfile dist/cli.js --target node",
+    "dev": "bun run src/cli.ts",
+    "dev:server": "bun run --hot src/server/index.ts",
+    "dev:web": "cd web && npm run dev",
+    "dev:all": "bun run dev:server & cd web && npm run dev",
+    "research": "bun run src/cli.ts research"
+  },
+  "dependencies": {
+    "hono": "^4.12.9"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

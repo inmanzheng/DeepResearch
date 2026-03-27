@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* AD UI Design Token */
+    --background: #FFFFFF;
+    --foreground: #1F1F1F;
+
+    --card: #FFFFFF;
+    --card-foreground: #1F1F1F;
+
+    --popover: #FFFFFF;
+    --popover-foreground: #1F1F1F;
+
+    --primary: #07C160;
+    --primary-foreground: #FFFFFF;
+
+    --secondary: #F3F3F3;
+    --secondary-foreground: #1F1F1F;
+
+    --muted: #F9FAFB;
+    --muted-foreground: #6B6B6B;
+
+    --accent: #F3F3F3;
+    --accent-foreground: #1F1F1F;
+
+    --destructive: #D9514C;
+    --destructive-foreground: #FFFFFF;
+
+    --success: #07C160;
+    --success-foreground: #FFFFFF;
+
+    --warning: #F6B940;
+    --warning-foreground: #1F1F1F;
+
+    --info: #2B7BD6;
+    --info-foreground: #FFFFFF;
+
+    --link: #2B7BD6;
+
+    --border: rgba(0, 0, 0, 0.08);
+    --input: rgba(0, 0, 0, 0.08);
+    --ring: #07C160;
+
+    --radius: 6px;
+
+    /* Gray Alpha Scale */
+    --gray-50: #FAFAFA;
+    --gray-100: #F3F3F3;
+    --gray-200: #E8E8E8;
+    --gray-alpha-50: rgba(0, 0, 0, 0.02);
+    --gray-alpha-100: rgba(0, 0, 0, 0.04);
+    --gray-alpha-200: rgba(0, 0, 0, 0.08);
+    --gray-alpha-300: rgba(0, 0, 0, 0.12);
+    --gray-alpha-400: rgba(0, 0, 0, 0.16);
+
+    /* Elevation shadows */
+    --shadow-elevation-0: none;
+    --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-elevation-2: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-elevation-3: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-elevation-4: 0 16px 48px rgba(0, 0, 0, 0.16);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--gray-50);
+    color: var(--foreground);
+    font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
