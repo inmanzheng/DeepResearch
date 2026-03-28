@@ -41,3 +41,4 @@ bun.lockb
 
 # Claude/AI tool files
 .claude/
+.codebuddy/

@@ -24,12 +24,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             to="/"
             className={cn(
               "px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer",
-              location.pathname === "/" || location.pathname.startsWith("/research")
+              location.pathname === "/" || location.pathname.startsWith("/feed")
                 ? "text-foreground font-medium bg-accent"
                 : "text-muted-foreground hover:text-foreground hover:bg-accent"
             )}
           >
-            研究课题
+            情报信息流
           </Link>
         </nav>
 

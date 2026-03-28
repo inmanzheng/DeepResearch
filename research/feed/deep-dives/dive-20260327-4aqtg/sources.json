@@ -1,0 +1,109 @@
+{
+  "sources": [
+    {
+      "title": "Mastercard Newsroom — Virtual C-Suite 发布公告",
+      "url": "https://mastercard.com/news/latin-america/en",
+      "platform": "official",
+      "fetchedAt": "2026-03-28T00:05:00.000Z",
+      "keyContent": "2026年3月10日发布 Virtual C-Suite，首发 Virtual CFO，Agentic AI 战略的重要组成部分，面向中小企业提供执行级智能支持"
+    },
+    {
+      "title": "Mastercard & Santander — 欧洲首个 AI Agent 支付",
+      "url": "https://www.mastercard.com/news/europe/en/newsroom/press-releases/en/2026/santander-and-mastercard-complete-europe-s-first-live-end-to-end-payment-executed-by-an-ai-agent",
+      "platform": "official",
+      "fetchedAt": "2026-03-28T00:10:00.000Z",
+      "keyContent": "2026年3月2日完成欧洲首个 AI Agent 端到端支付，受监管银行框架，PayOS 编排，预定义权限规则"
+    },
+    {
+      "title": "Mastercard Agent Pay 产品页",
+      "url": "https://www.mastercard.com/us/en/business/artificial-intelligence/mastercard-agent-pay.html",
+      "platform": "official",
+      "fetchedAt": "2026-03-28T00:06:00.000Z",
+      "keyContent": "Agentic AI 支付程序，合作伙伴包括 PayPal Braintree、Checkout.com、IBM、微软"
+    },
+    {
+      "title": "企业网D1Net — 万事达卡推出虚拟CFO详细分析",
+      "url": "https://www.sohu.com/a/997635836_121124373",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:08:00.000Z",
+      "keyContent": "详细功能分析：资金流分析、风险预测、策略建议、对话界面，年处理1750亿笔交易，通过金融机构和会计平台分发"
+    },
+    {
+      "title": "万事达卡AI支付演示展示智能体商务的未来",
+      "url": "https://www.sohu.com/a/989583302_114765",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:09:00.000Z",
+      "keyContent": "印度AI影响峰会演示，AI自动搜索产品、评估网站、使用存储凭据完成购买，用户零操作"
+    },
+    {
+      "title": "Mastercard 推出 Agent Pay 迎来 AI 时代",
+      "url": "https://www.sohu.com/a/891709908_122063682",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:07:00.000Z",
+      "keyContent": "Agent Pay 详细功能：C2C个人消费Agent、B2B企业采购Agent，MCP协议集成"
+    },
+    {
+      "title": "FinTech Magazine — Santander and Mastercard AI Payment",
+      "url": "https://fintechmagazine.com/news/santander-and-mastercard-complete-first-ai-payment",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:11:00.000Z",
+      "keyContent": "欧洲首个AI代理支付里程碑，金融服务AI系统交易新方式"
+    },
+    {
+      "title": "Mastercard Newsroom — Agent Suite 发布",
+      "url": "https://newsroom.mastercard.com/news/latin-america/en/newsroom/press-releases/",
+      "platform": "official",
+      "fetchedAt": "2026-03-28T00:06:00.000Z",
+      "keyContent": "2026年1月28日推出Agent Suite帮助企业整合Agentic AI进入日常运营"
+    },
+    {
+      "title": "Intuit QuickBooks — Intuit Assist AI 财务助手",
+      "url": "https://quickbooks.intuit.com/r/innovation/intuit-assist-for-quickbooks/",
+      "platform": "official",
+      "fetchedAt": "2026-03-28T00:15:00.000Z",
+      "keyContent": "GenAI 驱动的财务助手，自动化记账、报告生成、经营建议，市场已验证"
+    },
+    {
+      "title": "腾讯网 — Intuit Assist 新财务AI助手",
+      "url": "https://new.qq.com/rain/a/20230914A0ABH100",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:16:00.000Z",
+      "keyContent": "为小型企业和消费者生成个性化答案和见解，推动小型企业和个人财务成功"
+    },
+    {
+      "title": "微信公开课 — 微信支付推出三大AI功能",
+      "url": "https://so.html5.qq.com/page/real/search_news?docid=70000021_998690a3b9937252",
+      "platform": "official",
+      "fetchedAt": "2026-03-28T00:18:00.000Z",
+      "keyContent": "微信支付接入元宝AI：自动收款菜单识别、文案润色、开发指导三大功能"
+    },
+    {
+      "title": "上海证券报 — 支付宝AI融入商家营销",
+      "url": "https://www.cnstock.com/commonDetail/387231",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:20:00.000Z",
+      "keyContent": "活跃广告主增45%，五维增长引擎，AI融入商家营销全链路"
+    },
+    {
+      "title": "新浪财经 — 支付宝AI智能营销2025峰会",
+      "url": "https://finance.sina.com.cn/jjxw/2025-04-02/doc-inertwet9551749.shtml",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:21:00.000Z",
+      "keyContent": "支付宝灯火平台升级，流量激励规则升级，数据洞察工具升级"
+    },
+    {
+      "title": "搜狐 — 2025年虚拟首席财务官市场规模报告",
+      "url": "https://www.sohu.com/a/878080397_121957310",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:22:00.000Z",
+      "keyContent": "全球虚拟CFO市场主要厂商、市场规模预测、细分市场分析"
+    },
+    {
+      "title": "哔哩哔哩 — Stripe 推出AI支付模型",
+      "url": "https://www.bilibili.com/video/BV1hpEVzSEV9/",
+      "platform": "news",
+      "fetchedAt": "2026-03-28T00:23:00.000Z",
+      "keyContent": "Stripe AI系统帮助客户减少80%卡测试欺诈，用AI重写支付系统基础逻辑"
+    }
+  ]
+}

@@ -115,6 +115,15 @@ export const SOURCE_REGISTRY: SourceMeta[] = [
     langBias: "both",
   },
 
+  // ── 视频/多媒体类 ──
+  {
+    id: "youtube",
+    name: "YouTube",
+    bestFor: "产品演示视频、评测 Demo、技术讲座、功能 Walkthrough、使用教程",
+    contentType: "product",
+    langBias: "en",
+  },
+
   // ── 社区/社交类 ──
   {
     id: "reddit",
@@ -199,7 +208,7 @@ const ROLE_STRATEGIES: RoleStrategy[] = [
     keywords: ["产品经理", "产品", "PM", "product manager", "product"],
     preferredSources: [
       "producthunt", "techcrunch", "36kr", "hackernews", "github",
-      "reddit", "zhihu", "google_news",
+      "youtube", "reddit", "zhihu", "google_news",
     ],
     deprioritizedSources: ["bloomberg", "bbc", "arxiv"],
     dimensions: [
@@ -228,7 +237,7 @@ const ROLE_STRATEGIES: RoleStrategy[] = [
     keywords: ["CTO", "技术负责人", "tech lead", "架构师", "技术", "engineer", "developer"],
     preferredSources: [
       "hackernews", "github", "arxiv", "techcrunch",
-      "reddit", "zhihu", "google_news",
+      "youtube", "reddit", "zhihu", "google_news",
     ],
     deprioritizedSources: ["bloomberg", "bbc", "xiaohongshu", "weibo"],
     dimensions: [

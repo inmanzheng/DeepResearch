@@ -314,8 +314,25 @@ export function getPrototypeHtmlPath(
 }
 
 /**
+ * 获取原型 HTML 内容
+ */
+export async function getPrototypeHTML(
+  researchId: string,
+  protoId: string
+): Promise<string | null> {
+  const htmlPath = getPrototypeHtmlPath(researchId, protoId);
+  try {
+    return await readFile(htmlPath, "utf-8");
+  } catch {
+    return null;
+  }
+}
+
+/**
  * SSE 订阅
  */
+export const addPrototypeSubscriber = addProtoSubscriber;
+
 export function addProtoSubscriber(
   runKey: string,
   callback: (event: string) => void

@@ -1,0 +1,153 @@
+{
+  "roleName": "产品经理",
+  "roleDescription": "我是微信支付的产品经理，核心职责是提升线上支付的行业占比。我不需要宏观市场数据，我需要的是：谁做了什么新产品/新功能？能不能用到微信支付上？AI 有什么新能力突破？能不能和支付场景结合？哪个垂直行业出现了新的支付痛点？微信支付能不能切进去？",
+  "dimensions": [
+    {
+      "name": "全球支付产品创新",
+      "description": "找对标/找灵感：全球支付产品的新功能、新产品发布",
+      "queries": [
+        {
+          "keyword": "payment product launch 2026",
+          "source": "google_news",
+          "dimension": "全球支付产品创新"
+        },
+        {
+          "keyword": "fintech new feature 2026",
+          "source": "techcrunch",
+          "dimension": "全球支付产品创新"
+        },
+        {
+          "keyword": "Stripe OR Square OR PayPal new product",
+          "source": "google_news",
+          "dimension": "全球支付产品创新"
+        }
+      ]
+    },
+    {
+      "name": "AI × 支付交叉创新",
+      "description": "AI 新能力与支付/金融场景的结合点",
+      "queries": [
+        {
+          "keyword": "AI payment solution 2026",
+          "source": "google_news",
+          "dimension": "AI × 支付交叉创新"
+        },
+        {
+          "keyword": "AI agent payment checkout",
+          "source": "hackernews",
+          "dimension": "AI × 支付交叉创新"
+        },
+        {
+          "keyword": "大模型 支付 应用场景",
+          "source": "zhihu",
+          "dimension": "AI × 支付交叉创新"
+        }
+      ]
+    },
+    {
+      "name": "Product Hunt / 科技新品",
+      "description": "发现潜力产品和创业公司",
+      "queries": [
+        {
+          "keyword": "payment OR checkout OR fintech",
+          "source": "producthunt",
+          "dimension": "Product Hunt / 科技新品"
+        },
+        {
+          "keyword": "AI payment OR billing",
+          "source": "producthunt",
+          "dimension": "Product Hunt / 科技新品"
+        },
+        {
+          "keyword": "payment startup funding 2026",
+          "source": "techcrunch",
+          "dimension": "Product Hunt / 科技新品"
+        }
+      ]
+    },
+    {
+      "name": "小程序/商家生态",
+      "description": "小程序支付和商家数字化产品动态",
+      "queries": [
+        {
+          "keyword": "小程序 支付 新功能 2026",
+          "source": "36kr",
+          "dimension": "小程序/商家生态"
+        },
+        {
+          "keyword": "商家 收银 数字化 新产品",
+          "source": "zhihu",
+          "dimension": "小程序/商家生态"
+        },
+        {
+          "keyword": "SaaS 支付 能力升级",
+          "source": "36kr",
+          "dimension": "小程序/商家生态"
+        }
+      ]
+    },
+    {
+      "name": "跨行业支付场景",
+      "description": "嵌入式支付、无感支付等新场景突破",
+      "queries": [
+        {
+          "keyword": "embedded payment new use case",
+          "source": "google_news",
+          "dimension": "跨行业支付场景"
+        },
+        {
+          "keyword": "invisible payment frictionless checkout",
+          "source": "hackernews",
+          "dimension": "跨行业支付场景"
+        },
+        {
+          "keyword": "支付 新场景 创新案例",
+          "source": "36kr",
+          "dimension": "跨行业支付场景"
+        }
+      ]
+    }
+  ],
+  "enabledSources": [
+    "google_news",
+    "hackernews",
+    "producthunt",
+    "techcrunch",
+    "36kr",
+    "zhihu",
+    "github",
+    "reddit",
+    "twitter",
+    "bilibili",
+    "xiaohongshu",
+    "web_search"
+  ],
+  "rssFeeds": [
+    {
+      "name": "TechCrunch Fintech",
+      "url": "https://techcrunch.com/category/fintech/feed/",
+      "category": "fintech"
+    },
+    {
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com/feed",
+      "category": "products"
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com/rss",
+      "category": "tech"
+    },
+    {
+      "name": "36氪",
+      "url": "https://36kr.com/feed",
+      "category": "china-tech"
+    }
+  ],
+  "filterConfig": {
+    "minRelevanceScore": 5,
+    "minInnovationScore": 5
+  },
+  "updatedAt": "2026-03-27T15:34:26.264Z",
+  "createdAt": "2026-03-27T15:30:55.792Z"
+}

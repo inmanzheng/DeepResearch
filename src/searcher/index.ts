@@ -27,6 +27,8 @@ const SOURCE_COMMANDS: Record<string, { site: string; command: string; publicMod
   techcrunch: { site: "techcrunch", command: "search", publicMode: true, supportsLang: false },
   "36kr": { site: "36kr", command: "search", publicMode: true, supportsLang: false },
   github: { site: "github", command: "search", publicMode: true, supportsLang: false },
+  // ── 视频/多媒体类源 ──
+  youtube: { site: "youtube", command: "search", publicMode: true, supportsLang: false },
   // ── Browser 模式源 ──
   reddit: { site: "reddit", command: "search", publicMode: false, supportsLang: false },
   twitter: { site: "twitter", command: "search", publicMode: false, supportsLang: false },

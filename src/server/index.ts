@@ -12,6 +12,7 @@ import researchRoutes from "./routes/research";
 import deepDiveRoutes from "./routes/deep-dive";
 import productDesignRoutes from "./routes/product-design";
 import prototypeRoutes from "./routes/prototype";
+import feedRoutes from "./routes/feed";
 
 const app = new Hono();
 
@@ -28,6 +29,7 @@ app.route("/api/researches", researchRoutes);
 app.route("/api/researches", deepDiveRoutes);
 app.route("/api/researches", productDesignRoutes);
 app.route("/api/researches", prototypeRoutes);
+app.route("/api/feed", feedRoutes);
 
 // 健康检查
 app.get("/api/health", (c) => {
@@ -39,6 +41,7 @@ const port = parseInt(process.env.PORT || "3001", 10);
 console.log(`\n🚀 DeepResearch API Server`);
 console.log(`   http://localhost:${port}`);
 console.log(`   API: http://localhost:${port}/api/researches`);
+console.log(`   Feed: http://localhost:${port}/api/feed`);
 console.log(`   Deep Dives: /api/researches/:id/deep-dives`);
 console.log(`   Product Designs: /api/researches/:id/product-designs`);
 console.log(`   Prototypes: /api/researches/:id/prototypes\n`);

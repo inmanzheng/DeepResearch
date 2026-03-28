@@ -14,14 +14,29 @@ export default function ResearchList() {
   const [activeTab, setActiveTab] = useState<FilterTab>("all")
   const [searchQuery, setSearchQuery] = useState("")
 
+  // 待操作的任务数（方向确认 + 结果选择）
+  const awaitingCount = useMemo(
+    () => tasks.filter((t) => t.status === "awaiting_selection" || t.status === "awaiting_direction").length,
+    [tasks]
+  )
+
+  const firstAwaitingTask = useMemo(
+    () => tasks.find((t) => t.status === "awaiting_direction") || tasks.find((t) => t.status === "awaiting_selection"),
+    [tasks]
+  )
+
   const filteredTasks = useMemo(() => {
     let result = tasks
 
     // 按状态筛选
     if (activeTab === "running") {
-      result = result.filter((t) => t.status === "running" || t.status === "paused")
+      result = result.filter((t) =>
+        t.status === "decomposing" || t.status === "awaiting_direction" ||
+        t.status === "searching" || t.status === "awaiting_selection" ||
+        t.status === "deep_diving" || t.status === "reporting"
+      )
     } else if (activeTab === "completed") {
-      result = result.filter((t) => t.status === "completed" || t.status === "failed" || t.status === "stopped")
+      result = result.filter((t) => t.status === "completed" || t.status === "failed")
     }
 
     // 按搜索关键词筛选
@@ -41,13 +56,45 @@ export default function ResearchList() {
   const counts = useMemo(() => {
     return {
       all: tasks.length,
-      running: tasks.filter((t) => t.status === "running" || t.status === "paused").length,
-      completed: tasks.filter((t) => t.status === "completed" || t.status === "failed" || t.status === "stopped").length,
+      running: tasks.filter((t) =>
+        t.status === "decomposing" || t.status === "awaiting_direction" ||
+        t.status === "searching" || t.status === "awaiting_selection" ||
+        t.status === "deep_diving" || t.status === "reporting"
+      ).length,
+      completed: tasks.filter((t) => t.status === "completed" || t.status === "failed").length,
     }
   }, [tasks])
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-6">
+      {/* 待操作提醒条 */}
+      {awaitingCount > 0 && firstAwaitingTask && (
+        <Link
+          to={`/research/${firstAwaitingTask.id}`}
+          className="block mb-5 group"
+        >
+          <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 hover:border-amber-300 transition-all duration-200 hover:shadow-sm cursor-pointer">
+            <div className="flex items-center gap-3">
+              <span className="text-lg">📋</span>
+              <div>
+                <p className="text-sm font-medium text-amber-900">
+                  有 {awaitingCount} 个研究需要你操作
+                </p>
+                <p className="text-xs text-amber-600/80 mt-0.5">
+                  {firstAwaitingTask?.status === "awaiting_direction"
+                    ? "AI 已分析出搜索方向，请确认或调整后开始搜索"
+                    : "搜索已完成，请选择感兴趣的内容进行深入研究"
+                  }
+                </p>
+              </div>
+            </div>
+            <svg className="w-5 h-5 text-amber-500 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </div>
+        </Link>
+      )}
+
       {/* 页面标题区域 */}
       <div className="flex items-center justify-between mb-6">
         <div>

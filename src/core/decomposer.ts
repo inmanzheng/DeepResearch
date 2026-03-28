@@ -21,6 +21,8 @@ const PUBLIC_SOURCES: SearchSource[] = [
   "techcrunch",
   "36kr",
   "github",
+  // ── 视频/多媒体类 ──
+  "youtube",
 ];
 
 /** 需要浏览器的源 */
@@ -215,7 +217,7 @@ ${strategy.queryStyleGuide ? `\n搜索词风格: ${strategy.queryStyleGuide}` : 
   }));
 }
 
-function validateSource(source: string): SearchSource {
+export function validateSource(source: string): SearchSource {
   const valid: SearchSource[] = [
     ...PUBLIC_SOURCES,
     ...BROWSER_SOURCES,
@@ -229,6 +231,8 @@ function validateSource(source: string): SearchSource {
     "tech crunch": "techcrunch",
     "36氪": "36kr",
     "36 kr": "36kr",
+    "you_tube": "youtube",
+    "you tube": "youtube",
   };
   const normalized = aliases[source.toLowerCase()] || source;
   if (valid.includes(normalized as SearchSource)) {
@@ -239,14 +243,20 @@ function validateSource(source: string): SearchSource {
 
 /**
  * 调用 LLM 的通用接口
- * MVP 阶段：写入 prompt 文件，通过外部调用获取结果
+ * 支持 OpenAI / Anthropic / 通义千问(DashScope) 等 OpenAI 兼容协议
  */
 export async function callLLM(prompt: string): Promise<string> {
   // 策略：使用 LLM API 调用
-  // 这里通过环境变量配置 API
-  const apiKey = process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY;
-  const apiBase = process.env.LLM_API_BASE || "https://api.openai.com/v1";
-  const model = process.env.LLM_MODEL || "gpt-4o";
+  // 支持多种 API Key 环境变量，按优先级检测
+  const apiKey =
+    process.env.OPENAI_API_KEY ||
+    process.env.ANTHROPIC_API_KEY ||
+    process.env.DASHSCOPE_API_KEY;
+
+  // 自动检测通义千问 DashScope：如果使用 DASHSCOPE_API_KEY 且未手动指定 base/model，则自动配置
+  const isDashScope = !process.env.OPENAI_API_KEY && !process.env.ANTHROPIC_API_KEY && !!process.env.DASHSCOPE_API_KEY;
+  const apiBase = process.env.LLM_API_BASE || (isDashScope ? "https://dashscope.aliyuncs.com/compatible-mode/v1" : "https://api.openai.com/v1");
+  const model = process.env.LLM_MODEL || (isDashScope ? "qwen-plus" : "gpt-4o");
 
   if (apiKey) {
     return await callLLMAPI(apiBase, apiKey, model, prompt);
@@ -312,9 +322,12 @@ async function callLLMViaFile(prompt: string): Promise<string> {
   } catch {}
 
   throw new Error(
-    "未配置 LLM API。请设置环境变量:\n" +
-    "  OPENAI_API_KEY=sk-xxx  (OpenAI)\n" +
-    "  ANTHROPIC_API_KEY=sk-ant-xxx  (Anthropic)\n" +
-    "  LLM_MODEL=gpt-4o  (可选，默认 gpt-4o)"
+    "未配置 LLM API。请设置以下任一环境变量:\n" +
+    "  OPENAI_API_KEY=sk-xxx           (OpenAI / OpenAI 兼容)\n" +
+    "  ANTHROPIC_API_KEY=sk-ant-xxx    (Anthropic)\n" +
+    "  DASHSCOPE_API_KEY=sk-xxx        (通义千问 DashScope)\n" +
+    "\n可选配置:\n" +
+    "  LLM_MODEL=gpt-4o                (默认: gpt-4o / qwen-plus)\n" +
+    "  LLM_API_BASE=https://...        (自定义 API 地址)"
   );
 }

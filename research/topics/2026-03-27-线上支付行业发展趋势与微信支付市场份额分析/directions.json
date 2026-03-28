@@ -1,0 +1,200 @@
+[
+  {
+    "name": "竞品产品能力",
+    "description": "聚焦微信支付、支付宝等主要竞品的具体产品功能、交互方案和体验设计，帮助产品经理了解竞品在做什么、怎么做的",
+    "queries": [
+      {
+        "keyword": "微信支付 刷掌支付 产品方案 功能体验",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "竞品产品能力"
+      },
+      {
+        "keyword": "支付宝 碰一碰 NFC支付 功能更新 2026",
+        "source": "36kr",
+        "lang": "zh",
+        "dimension": "竞品产品能力"
+      },
+      {
+        "keyword": "Stripe payment link checkout feature 2026",
+        "source": "producthunt",
+        "lang": "en",
+        "dimension": "竞品产品能力"
+      },
+      {
+        "keyword": "Apple Pay tap to pay iPhone merchant feature",
+        "source": "techcrunch",
+        "lang": "en",
+        "dimension": "竞品产品能力"
+      },
+      {
+        "keyword": "抖音支付 功能 商家工具 产品设计",
+        "source": "xiaohongshu",
+        "lang": "zh",
+        "dimension": "竞品产品能力"
+      }
+    ]
+  },
+  {
+    "name": "产品方案设计",
+    "description": "关注行业内支付产品的解决方案设计思路、交互模式创新和产品架构，为产品经理提供可借鉴的设计灵感",
+    "queries": [
+      {
+        "keyword": "best payment checkout UX design 2026",
+        "source": "producthunt",
+        "lang": "en",
+        "dimension": "产品方案设计"
+      },
+      {
+        "keyword": "微信支付 小程序支付 产品方案 接入流程优化",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "产品方案设计"
+      },
+      {
+        "keyword": "embedded finance payment product design",
+        "source": "hackernews",
+        "lang": "en",
+        "dimension": "产品方案设计"
+      },
+      {
+        "keyword": "聚合支付 产品方案 商户端 收银台设计",
+        "source": "36kr",
+        "lang": "zh",
+        "dimension": "产品方案设计"
+      },
+      {
+        "keyword": "payment SDK API developer experience comparison",
+        "source": "github",
+        "lang": "en",
+        "dimension": "产品方案设计"
+      }
+    ]
+  },
+  {
+    "name": "用户需求与反馈",
+    "description": "收集真实用户对各支付产品的使用反馈、痛点吐槽和需求表达，帮助产品经理从用户视角理解市场",
+    "queries": [
+      {
+        "keyword": "微信支付 体验 吐槽 不好用",
+        "source": "xiaohongshu",
+        "lang": "zh",
+        "dimension": "用户需求与反馈"
+      },
+      {
+        "keyword": "WeChat Pay vs Alipay user experience comparison",
+        "source": "reddit",
+        "lang": "en",
+        "dimension": "用户需求与反馈"
+      },
+      {
+        "keyword": "支付宝 微信支付 哪个好用 用户评价",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "用户需求与反馈"
+      },
+      {
+        "keyword": "移动支付 老年人 适老化 使用困难",
+        "source": "weibo",
+        "lang": "zh",
+        "dimension": "用户需求与反馈"
+      },
+      {
+        "keyword": "mobile payment app frustrations pain points",
+        "source": "reddit",
+        "lang": "en",
+        "dimension": "用户需求与反馈"
+      }
+    ]
+  },
+  {
+    "name": "技术能力演进",
+    "description": "追踪支付领域的新技术如何赋能产品能力，包括生物识别支付、AI风控、区块链等技术对产品形态的影响",
+    "queries": [
+      {
+        "keyword": "微信支付 刷脸支付 生物识别 技术方案",
+        "source": "36kr",
+        "lang": "zh",
+        "dimension": "技术能力演进"
+      },
+      {
+        "keyword": "payment fraud detection AI product feature 2026",
+        "source": "techcrunch",
+        "lang": "en",
+        "dimension": "技术能力演进"
+      },
+      {
+        "keyword": "real-time payment infrastructure API fintech",
+        "source": "hackernews",
+        "lang": "en",
+        "dimension": "技术能力演进"
+      },
+      {
+        "keyword": "数字人民币 产品功能 钱包 支付场景",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "技术能力演进"
+      }
+    ]
+  },
+  {
+    "name": "市场渗透与产品数据",
+    "description": "获取微信支付等产品的市场份额、用户量、交易笔数等关键产品指标，为产品决策提供数据支撑",
+    "queries": [
+      {
+        "keyword": "微信支付 市场份额 2025 2026 用户数 交易笔数",
+        "source": "web_search",
+        "lang": "zh",
+        "dimension": "市场渗透与产品数据"
+      },
+      {
+        "keyword": "China mobile payment market share WeChat Pay Alipay 2026",
+        "source": "google_news",
+        "lang": "en",
+        "dimension": "市场渗透与产品数据"
+      },
+      {
+        "keyword": "第三方支付 月活 DAU 用户渗透率 排名",
+        "source": "36kr",
+        "lang": "zh",
+        "dimension": "市场渗透与产品数据"
+      },
+      {
+        "keyword": "global digital payment transaction volume growth 2026",
+        "source": "google_news",
+        "lang": "en",
+        "dimension": "市场渗透与产品数据"
+      }
+    ]
+  },
+  {
+    "name": "商业模式创新",
+    "description": "关注支付产品的变现方式、定价策略和增长策略创新，理解支付作为产品如何创造商业价值",
+    "queries": [
+      {
+        "keyword": "微信支付 商家费率 分润模式 商业化",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "商业模式创新"
+      },
+      {
+        "keyword": "Stripe monetization pricing strategy payment product",
+        "source": "hackernews",
+        "lang": "en",
+        "dimension": "商业模式创新"
+      },
+      {
+        "keyword": "支付 私域流量 小程序 商家营销工具",
+        "source": "36kr",
+        "lang": "zh",
+        "dimension": "商业模式创新"
+      },
+      {
+        "keyword": "buy now pay later BNPL product growth strategy 2026",
+        "source": "techcrunch",
+        "lang": "en",
+        "dimension": "商业模式创新"
+      }
+    ]
+  }
+]

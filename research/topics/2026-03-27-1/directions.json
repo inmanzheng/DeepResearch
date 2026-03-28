@@ -1,0 +1,188 @@
+[
+  {
+    "name": "竞品产品能力",
+    "description": "作为产品经理，必须精准对标头部竞品的可落地功能设计、交互路径与方案细节，避免泛化比较；需覆盖主流支付/交易类平台在2024–2026年最新上线的核心能力。",
+    "queries": [
+      {
+        "keyword": "Stripe Payment Links custom domain UX flow 2025",
+        "source": "producthunt",
+        "lang": "en",
+        "dimension": "竞品产品能力"
+      },
+      {
+        "keyword": "支付宝 碰一碰 NFC 支付流程图 产品文档 2024",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "竞品产品能力"
+      },
+      {
+        "keyword": "PayPal One Touch checkout flow redesign case study TechCrunch",
+        "source": "techcrunch",
+        "lang": "en",
+        "dimension": "竞品产品能力"
+      },
+      {
+        "keyword": "微信支付 刷掌支付 设备交互逻辑 用户动线分析 36kr",
+        "source": "36kr",
+        "lang": "zh",
+        "dimension": "竞品产品能力"
+      },
+      {
+        "keyword": "Klarna Pay in 4 mobile checkout UI pattern 2026 GitHub repo",
+        "source": "github",
+        "lang": "en",
+        "dimension": "竞品产品能力"
+      }
+    ]
+  },
+  {
+    "name": "产品方案设计",
+    "description": "聚焦行业已验证的产品级解决方案，包括功能组合逻辑、状态机设计、失败降级路径、多端一致性策略等可复用的设计模式，而非抽象方法论。",
+    "queries": [
+      {
+        "keyword": "embedded finance payment widget design system Figma community",
+        "source": "producthunt",
+        "lang": "en",
+        "dimension": "产品方案设计"
+      },
+      {
+        "keyword": "美团支付 多渠道聚合 SDK 接入流程图 产品方案 2025",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "产品方案设计"
+      },
+      {
+        "keyword": "checkout funnel A/B test results Stripe vs Adyen vs Razorpay",
+        "source": "hackernews",
+        "lang": "en",
+        "dimension": "产品方案设计"
+      },
+      {
+        "keyword": "小红书 支付闭环 从种草到下单 产品链路拆解 B站视频",
+        "source": "bilibili",
+        "lang": "zh",
+        "dimension": "产品方案设计"
+      }
+    ]
+  },
+  {
+    "name": "用户需求与反馈",
+    "description": "挖掘真实C端/B端用户在关键场景下的行为断点、吐槽焦点和隐性期待，尤其关注高频差评、Reddit深度讨论帖、小红书真实使用日记等一手反馈。",
+    "queries": [
+      {
+        "keyword": "reddit stripe payment link failed error messages user frustration",
+        "source": "reddit",
+        "lang": "en",
+        "dimension": "用户需求与反馈"
+      },
+      {
+        "keyword": "小红书 微信支付刷掌识别失败 吐槽 笔记",
+        "source": "xiaohongshu",
+        "lang": "zh",
+        "dimension": "用户需求与反馈"
+      },
+      {
+        "keyword": "PayPal One Touch login failure Android 14 user feedback Hacker News",
+        "source": "hackernews",
+        "lang": "en",
+        "dimension": "用户需求与反馈"
+      },
+      {
+        "keyword": "知乎 支付宝碰一碰 商户端体验差评 拍照识别延迟",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "用户需求与反馈"
+      },
+      {
+        "keyword": "Twitter X users complain about Klarna Pay later button missing on Shopify stores",
+        "source": "twitter",
+        "lang": "en",
+        "dimension": "用户需求与反馈"
+      }
+    ]
+  },
+  {
+    "name": "技术能力演进",
+    "description": "关注直接影响产品体验的技术能力落地形态：如SDK版本差异、API幂等性设计、WebAuthn集成方式、离线支付兜底机制等可工程化的产品依赖项。",
+    "queries": [
+      {
+        "keyword": "Stripe Elements v14 vs v15 PCI compliance impact product team",
+        "source": "github",
+        "lang": "en",
+        "dimension": "技术能力演进"
+      },
+      {
+        "keyword": "支付宝开放平台 2025新版SDK 支持无感签约 文档链接",
+        "source": "weibo",
+        "lang": "zh",
+        "dimension": "技术能力演进"
+      },
+      {
+        "keyword": "WebAuthn payment authentication flow comparison GitHub Gist",
+        "source": "github",
+        "lang": "en",
+        "dimension": "技术能力演进"
+      },
+      {
+        "keyword": "微信支付 JSAPI v3.1 小程序静默授权失败率 数据监控指标",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "技术能力演进"
+      }
+    ]
+  },
+  {
+    "name": "市场渗透与数据",
+    "description": "获取可归因于具体产品功能的用户行为数据：如某功能上线后的DAU提升率、支付成功率变化、商户接入数周环比、特定入口点击热力图等颗粒度足够支撑产品决策的指标。",
+    "queries": [
+      {
+        "keyword": "Stripe Payment Links adoption rate merchant survey 2025 TechCrunch",
+        "source": "techcrunch",
+        "lang": "en",
+        "dimension": "市场渗透与数据"
+      },
+      {
+        "keyword": "支付宝碰一碰 商户接入数量 2024Q4 官方通报截图",
+        "source": "weibo",
+        "lang": "zh",
+        "dimension": "市场渗透与数据"
+      },
+      {
+        "keyword": "PayPal One Touch usage stats Q1 2026 investor deck leak",
+        "source": "google_news",
+        "lang": "en",
+        "dimension": "市场渗透与数据"
+      },
+      {
+        "keyword": "微信刷掌支付 日均交易笔数 内部流出数据 36kr",
+        "source": "36kr",
+        "lang": "zh",
+        "dimension": "市场渗透与数据"
+      }
+    ]
+  },
+  {
+    "name": "商业模式创新",
+    "description": "识别由产品功能驱动的新变现路径：如基于支付链路的分润插件、嵌入式分期的佣金结构、B端工具包按调用量计费等可直接复用的商业化产品设计。",
+    "queries": [
+      {
+        "keyword": "Klarna Affirm embedded finance revenue model breakdown Product Hunt",
+        "source": "producthunt",
+        "lang": "en",
+        "dimension": "商业模式创新"
+      },
+      {
+        "keyword": "美团支付 分期免息按钮 CPM竞价接入规则 产品侧说明",
+        "source": "zhihu",
+        "lang": "zh",
+        "dimension": "商业模式创新"
+      },
+      {
+        "keyword": "Stripe Billing metered billing API use cases for SaaS products",
+        "source": "github",
+        "lang": "en",
+        "dimension": "商业模式创新"
+      }
+    ]
+  }
+]

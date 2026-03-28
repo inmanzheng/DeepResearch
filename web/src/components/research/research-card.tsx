@@ -2,14 +2,33 @@ import { Link } from "react-router-dom"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { cn, formatRelativeTime } from "@/lib/utils"
-import type { ResearchTask } from "@/types"
+import type { ResearchTask, ResearchStatus } from "@/types"
 
-const statusConfig = {
-  running: { label: "进行中", variant: "info" as const, dot: "bg-[var(--info)]" },
-  paused: { label: "已暂停", variant: "warning" as const, dot: "bg-[var(--warning)]" },
-  completed: { label: "已完成", variant: "success" as const, dot: "bg-[var(--success)]" },
-  stopped: { label: "已停止", variant: "secondary" as const, dot: "bg-[var(--gray-200)]" },
-  failed: { label: "失败", variant: "destructive" as const, dot: "bg-[var(--destructive)]" },
+const INTERVAL_LABELS: Record<string, string> = {
+  "30m": "30 分钟",
+  "1d": "每天",
+  "3d": "每 3 天",
+  "7d": "每 7 天",
+}
+
+const statusConfig: Record<ResearchStatus, { label: string; variant: "info" | "warning" | "success" | "secondary" | "destructive"; dot: string }> = {
+  decomposing: { label: "分析方向", variant: "info", dot: "bg-[var(--info)]" },
+  awaiting_direction: { label: "⚡ 待确认方向", variant: "warning", dot: "bg-[var(--warning)]" },
+  searching: { label: "搜索中", variant: "info", dot: "bg-[var(--info)]" },
+  awaiting_selection: { label: "⚡ 待选择", variant: "warning", dot: "bg-[var(--warning)]" },
+  deep_diving: { label: "深入研究中", variant: "info", dot: "bg-[var(--primary)]" },
+  reporting: { label: "生成报告中", variant: "info", dot: "bg-[var(--info)]" },
+  completed: { label: "已完成", variant: "success", dot: "bg-[var(--success)]" },
+  failed: { label: "失败", variant: "destructive", dot: "bg-[var(--destructive)]" },
+  // Prompt 模式状态
+  prompt_decompose_ready: { label: "💬 待复制 Prompt", variant: "warning", dot: "bg-[var(--warning)]" },
+  awaiting_decompose_result: { label: "💬 待导入结果", variant: "warning", dot: "bg-[var(--warning)]" },
+  prompt_search_ready: { label: "💬 待复制搜索 Prompt", variant: "warning", dot: "bg-[var(--warning)]" },
+  awaiting_search_result: { label: "💬 待导入搜索结果", variant: "warning", dot: "bg-[var(--warning)]" },
+  prompt_deepdive_ready: { label: "💬 待复制研究 Prompt", variant: "warning", dot: "bg-[var(--warning)]" },
+  awaiting_deepdive_result: { label: "💬 待导入研究结果", variant: "warning", dot: "bg-[var(--warning)]" },
+  prompt_report_ready: { label: "💬 待复制报告 Prompt", variant: "warning", dot: "bg-[var(--warning)]" },
+  awaiting_report_result: { label: "💬 待导入报告", variant: "warning", dot: "bg-[var(--warning)]" },
 }
 
 interface ResearchCardProps {
@@ -17,13 +36,19 @@ interface ResearchCardProps {
 }
 
 export function ResearchCard({ task }: ResearchCardProps) {
-  const status = statusConfig[task.status]
+  const status = statusConfig[task.status] || statusConfig.searching
 
   return (
     <Link to={`/research/${task.id}`} className="block group">
       <Card
         elevation={1}
-        className="h-full transition-all duration-200 hover:shadow-[var(--shadow-elevation-2)] hover:translate-y-[-1px] cursor-pointer"
+        className={cn(
+          "h-full transition-all duration-200 hover:shadow-[var(--shadow-elevation-2)] hover:translate-y-[-1px] cursor-pointer",
+          task.status === "awaiting_selection" && "border-amber-200 bg-amber-50/30",
+          task.status === "awaiting_direction" && "border-amber-200 bg-amber-50/30",
+          task.status.startsWith("prompt_") && "border-purple-200 bg-purple-50/30",
+          task.status.startsWith("awaiting_") && task.status.endsWith("_result") && "border-purple-200 bg-purple-50/30"
+        )}
       >
         <CardHeader className="pb-2">
           <div className="flex items-start justify-between gap-2">
@@ -44,6 +69,17 @@ export function ResearchCard({ task }: ResearchCardProps) {
 
         <CardContent className="pb-3">
           <div className="flex flex-wrap items-center gap-2">
+            {task.schedule?.enabled && (
+              <Badge variant="info" className="text-[11px] font-normal gap-1">
+                <svg className="w-3 h-3 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M17 2.1l4 4-4 4" />
+                  <path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8M7 21.9l-4-4 4-4" />
+                  <path d="M21 11.8v2a4 4 0 0 1-4 4H4.2" />
+                </svg>
+                {INTERVAL_LABELS[task.schedule.interval] || task.schedule.interval}
+                {task.schedule.paused && " · 已暂停"}
+              </Badge>
+            )}
             {task.rounds != null && (
               <Badge variant="muted" className="text-[11px] font-normal">
                 <svg className="w-3 h-3 mr-1 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -73,15 +109,32 @@ export function ResearchCard({ task }: ResearchCardProps) {
         </CardContent>
 
         <CardFooter className="pt-0 pb-3 flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">
-            {formatRelativeTime(task.createdAt)}
-          </span>
-          <span className="text-xs text-[var(--link)] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-            查看报告
-            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M9 18l6-6-6-6" />
-            </svg>
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground">
+              {formatRelativeTime(task.createdAt)}
+            </span>
+            {task.schedule?.enabled && task.schedule.completedCycles > 0 && (
+              <span className="text-[10px] text-blue-500/70">
+                · 已循环 {task.schedule.completedCycles} 次
+              </span>
+            )}
+          </div>
+          {task.status === "awaiting_direction" ? (
+            <span className="text-xs text-amber-600 font-medium flex items-center gap-1">
+              立即确认搜索方向 →
+            </span>
+          ) : task.status === "awaiting_selection" ? (
+            <span className="text-xs text-amber-600 font-medium flex items-center gap-1">
+              立即查看搜索结果 →
+            </span>
+          ) : (
+            <span className="text-xs text-[var(--link)] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+              查看详情
+              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </span>
+          )}
         </CardFooter>
       </Card>
     </Link>
